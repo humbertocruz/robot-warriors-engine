@@ -27,7 +27,7 @@ describe("hybrid control", () => {
   test("direction is selected independently from attacks", () => {
     const manual = { ...emptyInput(), throttle: 1, fire: [true, false, false] };
     const automatic = { ...emptyInput(), throttle: -1, fire: [false, true, false] };
-    const weapons = [{ def: weaponById("saw") }] as any;
+    const weapons = [{ def: weaponById["saw"] }] as any;
     const result = composeControl({ direction: "automatic", attack: "manual", defense: "automatic" }, manual, automatic, weapons);
     expect(result.throttle).toBe(-1);
     expect(result.fire[0]).toBe(true);
