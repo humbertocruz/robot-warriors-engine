@@ -22,6 +22,14 @@ This is a **code showcase**, not a mirror of production. It holds a snapshot of 
 | `src/story.ts` | Seeded career stage generator |
 | `src/ranking.ts` | Brain ranking categories and engine version |
 
+## Rendering: from 2D to full 3D
+
+The game's visuals went through three stages. Renderers live in the private repository; keeping the simulation independent from drawing is the boundary that lets the presentation change.
+
+1. **2D with PixiJS.** The first renderer.
+2. **2.5D with Blender models.** Robots and parts modeled in 3D and rendered to top-down sprites, with paintable layers and leaning in turns, still drawn with PixiJS.
+3. **Full 3D with Three.js.** The latest version.
+
 ## Design decisions
 
 - **Engine separate from rendering.** The engine takes inputs and returns state plus effect events (`drainFx()`), so the same code runs in the game, in a terminal and in tests.
