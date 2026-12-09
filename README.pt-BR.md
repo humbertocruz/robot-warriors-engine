@@ -67,7 +67,7 @@ O visual do jogo passou por três etapas. Os renderizadores ficam no repositóri
 
 1. **2D com PixiJS.** O primeiro renderizador.
 2. **2.5D com modelos do Blender.** Robôs e peças modelados em 3D e renderizados como sprites vistos de cima, com camadas pintáveis e inclinação nas curvas, ainda desenhados com PixiJS.
-3. **3D completo com Three.js.** A versão mais recente.
+3. **3D completo com Three.js.** Em desenvolvimento, ainda não está em produção.
 
 ## O que tem aqui
 
@@ -92,7 +92,7 @@ examples/
 
 ## Decisões técnicas
 
-- **Motor separado do render.** `engine.ts` não sabe que existe tela: recebe entradas e devolve estado + eventos de efeito (`drainFx()`). No jogo quem desenha é o renderizador (hoje Three.js) e o áudio 3D é feito com Web Audio; aqui o mesmo motor roda no terminal e nos testes.
+- **Motor separado do render.** `engine.ts` não sabe que existe tela: recebe entradas e devolve estado + eventos de efeito (`drainFx()`). No jogo quem desenha é o PixiJS e o áudio 3D é feito com Web Audio; aqui o mesmo motor roda no terminal e nos testes.
 - **Determinístico de ponta a ponta.** O cérebro em blocos não usa `Math.random` nem `Date.now`. O que depende de sorte, como o antimíssil e o erro do desnorteador, usa uma sequência aleatória com semente fixa. Os mesmos cérebros na mesma arena sempre dão o mesmo resultado, e é isso que permite um **ranking** em que o servidor reproduz a luta para validar o resultado.
 - **Temporadas em vez de quebrar o ranking.** Mudança no motor que altera resultado sobe `ENGINE_VERSION`, e os cérebros da temporada anterior são simulados de novo no motor novo.
 - **Programa = JSON puro.** Um cérebro é só dados. Vira um código compacto (`RWB2-…`) que viaja **no fragmento `#` da URL**, então dá para compartilhar por link sem nenhum servidor receber o conteúdo.
@@ -132,7 +132,7 @@ Além deste motor, o Robot Warriors em produção tem:
 
 | Parte | Stack |
 |---|---|
-| Front-end | Next.js 16, React 19, Three.js (antes PixiJS 8 com sprites do Blender), PWA offline-first. A câmera dá zoom automático conforme a distância dos robôs |
+| Front-end | Next.js 16, React 19, PixiJS 8 com sprites do Blender (3D com Three.js em desenvolvimento), PWA offline-first. A câmera dá zoom automático conforme a distância dos robôs |
 | Áudio | Web Audio API sintetizado em tempo real: som 3D (HRTF), oclusão por parede, reverberação por arena, Doppler |
 | Backend | Rotas de API do Next.js, Prisma 7, Postgres (Neon), Better Auth |
 | Pagamentos | Compra de créditos via Pix e cartão (Asaas), webhooks, livro-razão de créditos, reconciliação por cron e reforços cobrados no servidor sem cobrança dupla |
